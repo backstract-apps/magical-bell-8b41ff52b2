@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: magical-bell-8b41ff52b2-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-387379-coll-bee7da83c0334e49afec349ef560bd52/ # e.g. /infallible-naveen-... magical-bell-8b41ff52b2/
+  scaleTargetRef:
+    name: magical-bell-8b41ff52b2-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: magical-bell-8b41ff52b2-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

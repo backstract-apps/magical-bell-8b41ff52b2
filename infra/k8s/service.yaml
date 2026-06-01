@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: magical-bell-8b41ff52b2-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: magical-bell-8b41ff52b2
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
